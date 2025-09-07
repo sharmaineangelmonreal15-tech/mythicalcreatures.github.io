@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mythical World Chronicles</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      text-decoration: none;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .navbar {
+      background: linear-gradient(to bottom, #727272, #000000);
+      color: white;
+      padding: 10px 20px;
+    }
+    .navdiv {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .menu-toggle {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: white;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    text-align: center;
+    margin-top: 10px;
+    background: linear-gradient(to bottom, #727272, #000000);
+    border-radius: 5px;
+  }
+
+  .nav-links li {
+    margin: 15px 0;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+}
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 22px;
+      font-weight: bold;
+    }
+    .logo img {
+      width: 60px;
+      margin-right: 10px;
+    }
+    .logo span {
+      color: white;
+    }
+    ul {
+      display: flex;
+    }
+    li {
+      list-style: none;
+      margin-left: 25px;
+    }
+    li a {
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+    li a i {
+      margin-right: 6px;
+    }
+    li a:hover {
+      color: rgb(239, 170, 8);
+    }
+    .banner {
+      position: relative;
+      display: block;
+    }
+    .banner img {
+      width: 100%;
+      max-width: 1550px;
+      height: 570px;
+      object-fit: cover;
+      display: block;
+      margin: 0 auto;
+    }
+    .explore-btn {
+      position: absolute;
+      bottom: 20px;
+      right: 40px;
+      padding: 10px 20px;
+      background-color: #e0a800;
+      color: white;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .explore-btn:hover {
+      background-color: #c48f00;
+    }
+    .about-section {
+      display: none;
+      background: linear-gradient(to bottom, #000000e8, #1a1a1a);
+      color: white;
+      padding: 50px 20px;
+      text-align: center;
+    }
+    .about-section h2 {
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+    .about-section img {
+      max-width: 300px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    .about-section p {
+      max-width: 800px;
+      margin: 0 auto;
+      font-size: 18px;
+      line-height: 1.8;
+    }
+    #creaturesSection {
+      display: none;
+      padding: 40px;
+      background: linear-gradient(135deg, #0d0d2b, #1a1a40);
+      color: white;
+      text-align: center;
+    }
+    .creature-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .creature-card {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 15px;
+      width: 250px;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+    .creature-card:hover {
+      transform: scale(1.05);
+    }
+  .creature-card img {
+  width: 100%;
+  height: 200px; 
+  object-fit: cover; 
+  border-radius: 10px;
+}
+
+#legendsSection {
+  padding: 50px 20px;
+  background: #012140; 
+  display: none; 
+}
+
+#legendsSection h2 {
+  text-align: center;
+  font-size: 2.2em;
+  margin-bottom: 40px;
+  color: #fffdfd;
+  text-shadow: 1px 1px 3px rgba(105, 122, 220, 0.2);
+}
+
+
+.legends-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  gap: 30px;
+}
+
+
+.legend-card {
+  display: flex;
+  width: 60%;
+  min-height: 280px; 
+  background: linear-gradient(135deg, #ffffff, #f3f6fb); 
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 0 15px rgba(0, 140, 255, 0.3); 
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.legend-card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 25px rgba(0, 140, 255, 0.6); 
+}
+
+.legend-card img {
+  width: 250px;
+  object-fit: cover;
+}
+
+.legend-info {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.legend-info h3 {
+  margin: 0 0 10px;
+  font-size: 1.5em;
+  color: #111;
+}
+
+.legend-info p {
+  font-size: 1em;
+  color: #333;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .legend-card {
+    flex-direction: column;
+    width: 95%; 
+    min-height: auto;
+  }
+
+  .legend-card img {
+    width: 100%;
+    height: 220px;
+  }
+}
+
+#contactSection {
+  background: linear-gradient(135deg, #0d0d2b, #1a1a40);
+  color: #f5f5f5;
+  text-align: center;
+  padding: 60px 20px;
+ display: none;
+}
+
+#contactSection h2 {
+  font-size: 2.5rem;
+  color: #f0efec;
+  text-shadow: 0 0 15px #f1df96;
+  margin-bottom: 15px;
+}
+
+#contactSection p {
+  font-size: 1rem;
+  margin-bottom: 30px;
+  color: #ddd;
+}
+
+.contact-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+}
+
+.contact-form {
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  padding: 25px;
+  border-radius: 15px;
+  width: 300px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 15px rgba(255, 204, 0, 0.3);
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  outline: none;
+  background: #1a1a40;
+  color: #fff;
+  font-size: 1rem;
+  box-shadow: 0 0 10px rgba(255, 204, 0, 0.3);
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: #bbb;
+}
+
+.contact-form button {
+  width: 100%;
+  padding: 12px;
+  background: #ffcc00;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  color: #0d0d2b;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.contact-form button:hover {
+  background: #fff;
+  color: #000;
+  box-shadow: 0 0 15px #ffcc00;
+}
+
+.contact-info {
+  text-align: left;
+  max-width: 300px;
+}
+
+.contact-info h3 {
+  color: #ffcc00;
+  margin-bottom: 15px;
+  text-shadow: 0 0 10px #ffcc00;
+}
+
+.contact-info p {
+  margin: 10px 0;
+  font-size: 1rem;
+}
+
+.contact-info i {
+  color: #ffcc00;
+  margin-right: 10px;
+}
+
+
+    .footer {
+      background-color: #222;
+      text-align: center;
+      padding: 20px 0;
+    }
+    .social-icons a {
+      color: white;
+      font-size: 20px;
+      margin: 0 10px;
+      transition: color 0.3s;
+    }
+    .social-icons a:hover {
+      color: #fdfd38;
+    }
+    @media (max-width: 1024px) {
+  .navdiv {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+
+  ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .banner img {
+    height: 450px;
+  }
+
+  .legend-card {
+    width: 80%;
+    flex-direction: column;
+  }
+
+  .legend-card img {
+    width: 100%;
+    height: 220px;
+  }
+}
+
+@media (max-width: 768px) {
+  .banner img {
+    height: 350px;
+  }
+
+  .explore-btn {
+    bottom: 10px;
+    right: 20px;
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+
+  .about-section h2 {
+    font-size: 28px;
+  }
+
+  .about-section p {
+    font-size: 16px;
+  }
+
+  .creature-card {
+    width: 90%;
+  }
+
+  .legend-card {
+    width: 95%;
+  }
+
+  .contact-container {
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 10px 15px;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  li a {
+    font-size: 16px;
+  }
+
+  .banner img {
+    height: 250px;
+  }
+
+  .about-section h2 {
+    font-size: 24px;
+  }
+
+  .contact-form {
+    width: 90%;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="navdiv">
+      <div class="logo">
+        <img src="download.png" alt="Logo">
+        <span>Mythical World Chronicles</span>
+      </div>
+      <ul>
+      <li><a href="#" onclick="showSection('homeSection')"><i class="fas fa-home"></i>Home</a></li>
+      <li><a href="#" onclick="showSection('aboutSection')"><i class="fas fa-info-circle"></i>About</a></li>
+      <li><a href="#" onclick="showSection('creaturesSection')"><i class="fas fa-dragon"></i>Creatures</a></li>
+      <li><a href="#" onclick="showSection('legendsSection')"><i class="fas fa-scroll"></i>Legends</a></li>
+      <li><a href="#" onclick="showSection('contactSection')"><i class="fas fa-envelope"></i>Contacts</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div id="homeSection" class="banner">
+    <img src="baner.png" alt="Mythical Banner">
+   <button class="explore-btn" onclick="showSection('aboutSection')">Explore</button>
+
+  </div>
+
+  <section id="aboutSection" class="about-section">
+    <h2>About MythWorld Chronicles</h2>
+    <img src="myth-image.jpg" alt="Mythical Background">
+    <p>MythWorld Chronicles is your portal to the magical realm of legendary creatures. From dragons that soar the skies to mermaids hidden beneath the ocean depths, our website uncovers their stories, origins, and cultural significance.<br><br>
+    Whether you're a fantasy lover, a mythology enthusiast, or just curious about the unknown, this place is made for you. Explore the ancient tales, admire their forms, and discover the mystery that surrounds mythical creatures from every corner of the world.<br><br>
+    Here, you will find in-depth profiles of each creature, complete with historical records, artwork, and fascinating myths from different cultures. Learn how dragons were revered as symbols of power in the East, feared as destructive beasts in the West, or how mermaids inspired both beautiful legends and eerie warnings to sailors.<br><br>
+    Our mission is to keep the magic of mythology alive. Through carefully researched articles, vivid illustrations, and captivating storytelling, we aim to preserve the beauty of these ancient legends for generations to come. We also explore how these myths influenced real-world traditions, beliefs, and even modern-day entertainment.<br><br>
+    Beyond the pages of history, we offer interactive content — detailed maps tracing the origins of each legend, galleries showcasing artwork from different eras, and timelines showing how stories evolved over centuries. You can even test your knowledge through fun quizzes and learn which mythical creature best matches your personality.<br><br>
+    MythWorld Chronicles is more than just a collection of tales — it’s an invitation to journey into the unknown. Imagine standing at the edge of a misty forest where fairies dance in the moonlight, or sailing across stormy seas where krakens lurk beneath the waves. Every story you read here opens a door to a new adventure.<br><br>
+    The magic of MythWorld Chronicles lies not only in the creatures we feature but in the timeless stories that continue to inspire wonder, curiosity, and imagination across cultures and generations. Step in, explore, and let the myths come alive before your very eyes.</p>
+  </section>
+<section id="creaturesSection">
+  <h2>Mythical Creatures</h2>
+  <div class="creature-container">
+
+    <div class="creature-card">
+      <img src="dragon.jpg" alt="Dragon">
+      <h3>Dragon</h3>
+      <p>A legendary fire-breathing creature known for its immense power and wisdom.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="phoenix1.jpg" alt="Phoenix">
+      <h3>Phoenix</h3>
+      <p>A magical bird that rises from its ashes, symbolizing rebirth and immortality.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="unicorn.jpg" alt="Unicorn">
+      <h3>Unicorn</h3>
+      <p>A beautiful horse-like creature with a single horn, representing purity and grace.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="griffin.jpg" alt="Griffin">
+      <h3>Griffin</h3>
+      <p>A majestic beast with the body of a lion and the head and wings of an eagle.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="mermaid.jpg" alt="Mermaid">
+      <h3>Mermaid</h3>
+      <p>A sea-dwelling creature with the upper body of a woman and the tail of a fish.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="centaur.jpg" alt="Centaur">
+      <h3>Centaur</h3>
+      <p>A creature with the upper body of a human and the lower body of a horse.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="pegasus.jpg" alt="Pegasus">
+      <h3>Pegasus</h3>
+      <p>A divine winged horse that soars gracefully through the skies.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="kraken.webp" alt="Kraken">
+      <h3>Kraken</h3>
+      <p>A gigantic sea monster said to dwell off the coasts, capable of sinking ships.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="minotaur.jpg" alt="Minotaur">
+      <h3>Minotaur</h3>
+      <p>A fearsome beast with the body of a man and the head of a bull.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="basilisk.jpg" alt="Basilisk">
+      <h3>Basilisk</h3>
+      <p>A serpent-like creature whose gaze or breath is said to bring instant death.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="yeti.jpg" alt="Yeti">
+      <h3>Yeti</h3>
+      <p>A legendary snow creature said to roam the mountains of the Himalayas.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="werewolf.jpg" alt="Werewolf">
+      <h3>Werewolf</h3>
+      <p>A human who transforms into a wolf under the full moon.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="vampire.jpg" alt="Vampire">
+      <h3>Vampire</h3>
+      <p>An undead creature that feeds on the blood of the living.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="chupacabra.png" alt="Chupacabra">
+      <h3>Chupacabra</h3>
+      <p>A mysterious creature known for attacking livestock and draining their blood.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="hydra.jpg" alt="Hydra">
+      <h3>Hydra</h3>
+      <p>A multi-headed serpent; cut off one head, and two more grow back.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="loch-ness.jpg" alt="Loch Ness Monster">
+      <h3>Loch Ness Monster</h3>
+      <p>A legendary water creature said to live in Scotland’s Loch Ness.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="sphinx.jpg" alt="Sphinx">
+      <h3>Sphinx</h3>
+      <p>A creature with a lion’s body and a human head, known for riddles and mystery.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="cyclops.webp" alt="Cyclops">
+      <h3>Cyclops</h3>
+      <p>A race of giants with a single eye in the center of their forehead.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="medusa.jpg" alt="Medusa">
+      <h3>Medusa</h3>
+      <p>A gorgon whose hair is made of snakes and whose gaze turns people to stone.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="kitsune.jpg" alt="Kitsune">
+      <h3>Kitsune</h3>
+      <p>A Japanese fox spirit known for shape-shifting and magical powers.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="banshee.jpg" alt="Banshee">
+      <h3>Banshee</h3>
+      <p>A spirit from Irish folklore whose wailing foretells death.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="fairy.jpg" alt="Fairy">
+      <h3>Fairy</h3>
+      <p>A small magical being with wings, often linked to nature and enchantment.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="djinn.jpg" alt="Djinn">
+      <h3>Djinn</h3>
+      <p>Spirits from Middle Eastern mythology, known to grant wishes or cause mischief.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="golem.jpg" alt="Golem">
+      <h3>Golem</h3>
+      <p>A creature made of clay or stone, brought to life through magic.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="wendigo.png" alt="Wendigo">
+      <h3>Wendigo</h3>
+      <p>A terrifying spirit from Native American folklore, symbolizing greed and hunger.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="harpy.jpg" alt="Harpy">
+      <h3>Harpy</h3>
+      <p>A winged spirit with the body of a bird and the face of a woman.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="kelpie.png" alt="Kelpie">
+      <h3>Kelpie</h3>
+      <p>A shape-shifting water spirit from Scottish folklore, often appearing as a horse.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="nymph.avif" alt="Nymph">
+      <h3>Nymph</h3>
+      <p>Nature spirits associated with rivers, trees, and mountains.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="cerberus.jpg" alt="Cerberus">
+      <h3>Cerberus</h3>
+      <p>The three-headed guard dog of the underworld in Greek mythology.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="selkie.webp" alt="Selkie">
+      <h3>Selkie</h3>
+      <p>A shape-shifting creature from Celtic folklore that transforms from seal to human.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="roc.jpg" alt="Roc">
+      <h3>Roc</h3>
+      <p>A gigantic bird of prey from Middle Eastern mythology, capable of carrying off elephants.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="manananggal.jpg" alt="Manananggal">
+      <h3>Manananggal</h3>
+      <p>A Filipino vampire-like creature that splits its body and preys at night.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="tikbalang.png" alt="Tikbalang">
+      <h3>Tikbalang</h3>
+      <p>A Philippine mythological creature with a human body and the head of a horse.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="chimera.jpg" alt="Chimera">
+      <h3>Chimera</h3>
+      <p>A fire-breathing monster with the heads of a lion, goat, and serpent.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="gargoyle.jpg" alt="Gargoyle">
+      <h3>Gargoyle</h3>
+      <p>Stone creatures that come to life at night, often guarding old buildings.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="kobold.jpg" alt="Kobold">
+      <h3>Kobold</h3>
+      <p>A small mischievous spirit from German folklore, often dwelling in homes or mines.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="leviathan.jpg" alt="Leviathan">
+      <h3>Leviathan</h3>
+      <p>A massive sea serpent described in biblical texts, symbolizing chaos.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="nymian-lion.jpg" alt="Nemean Lion">
+      <h3>Nemean Lion</h3>
+      <p>A monstrous lion from Greek mythology whose golden fur was impervious to weapons.</p>
+    </div>
+
+    <div class="creature-card">
+      <img src="thunderbird.jpg" alt="Thunderbird">
+      <h3>Thunderbird</h3>
+      <p>A powerful bird spirit from Native American mythology, bringing thunder and storms.</p>
+    </div>
+
+    <div class="creature-card">
+  <img src="anansi.jpeg" alt="Anansi">
+  <h3>Anansi</h3>
+  <p>A clever spider from West African folklore, known as the trickster and storyteller.</p>
+</div>
+
+  </div>
+</section>
+
+<section id="legendsSection">
+  <h2>Famous Legends</h2>
+  <div class="legends-container">
+
+    <div class="legend-card">
+      <img src="king-arthur.jpg" alt="King Arthur">
+      <div class="legend-info">
+        <h3>King Arthur</h3>
+        <p>The legendary British leader known for Camelot and the Knights of the Round Table.</p>
+      </div>
+    </div>
+
+    <div class="legend-card">
+      <img src="robin-hood.jpg" alt="Robin Hood">
+      <div class="legend-info">
+        <h3>Robin Hood</h3>
+        <p>A heroic outlaw who stole from the rich and gave to the poor in English folklore.</p>
+      </div>
+    </div>
+
+    <div class="legend-card">
+      <img src="beowulf.webp" alt="Beowulf">
+      <div class="legend-info">
+        <h3>Beowulf</h3>
+        <p>A heroic warrior who fought monsters and dragons in the epic Anglo-Saxon poem.</p>
+      </div>
+    </div>
+
+    <div class="legend-card">
+      <img src="achilles.png" alt="Achilles">
+      <div class="legend-info">
+        <h3>Achilles</h3>
+        <p>A Greek hero of the Trojan War, famed for his strength and his vulnerable heel.</p>
+      </div>
+    </div>
+
+    <div class="legend-card">
+      <img src="angel.jpg" alt="Hercules">
+      <div class="legend-info">
+        <h3>Hercules</h3>
+        <p>A son of Zeus celebrated for completing the Twelve Labors with his superhuman strength.</p>
+      </div>
+    </div>
+
+    <div class="legend-card">
+      <img src="perseus.jpg" alt="Perseus">
+      <div class="legend-info">
+        <h3>Perseus</h3>
+        <p>A Greek hero who slew Medusa and rescued Andromeda from a sea monster.</p>
+      </div>
+    </div>
+
+    <div class="legend-card">
+      <img src="gilgamesh..jpg" alt="Gilgamesh">
+      <div class="legend-info">
+        <h3>Gilgamesh</h3>
+        <p>The Sumerian king whose epic tale is one of the oldest stories ever recorded.</p>
+      </div>
+    </div>
+
+    <div class="legend-card">
+      <img src="sharm.jpg" alt="Odysseus">
+      <div class="legend-info">
+        <h3>Odysseus</h3>
+        <p>The Greek hero of Homer’s Odyssey, famous for his long journey back to Ithaca.</p>
+      </div>
+    </div>
+
+    <div class="legend-card">
+      <img src="cu-chulainn.jpg" alt="Cú Chulainn">
+      <div class="legend-info">
+        <h3>Cú Chulainn</h3>
+        <p>A hero of Irish mythology known for his fierce battle skills and tragic fate.</p>
+      </div>
+    </div>
+
+    <div class="legend-card">
+      <img src="anansi.jpg" alt="Anansi">
+      <div class="legend-info">
+        <h3>Anansi</h3>
+        <p>A trickster spider from West African folklore, known for his wit and storytelling.</p>
+      </div>
+    </div>
+
+   
+    <div class="legend-card">
+      <img src="maui.jpg" alt="Māui">
+      <div class="legend-info">
+        <h3>Māui</h3>
+        <p>A Polynesian demigod who pulled up islands from the sea and captured the sun.</p>
+      </div>
+    </div>
+
+    <div class="legend-card">
+      <img src="baba-yaga.jpg" alt="Baba Yaga">
+      <div class="legend-info">
+        <h3>Baba Yaga</h3>
+        <p>A witch from Slavic folklore who lives in a hut that stands on chicken legs.</p>
+      </div>
+    </div>
+
+    <div class="legend-card">
+      <img src="paul-bunyan.webp" alt="Paul Bunyan">
+      <div class="legend-info">
+        <h3>Paul Bunyan</h3>
+        <p>A giant lumberjack from American folklore, always seen with his blue ox, Babe.</p>
+      </div>
+    </div>
+
+    <div class="legend-card">
+      <img src="siegfried.jpg" alt="Siegfried">
+      <div class="legend-info">
+        <h3>Siegfried</h3>
+        <p>A hero of Germanic legend who slew a dragon and bathed in its blood for strength.</p>
+      </div>
+    </div>
+
+    <div class="legend-card">
+      <img src="orfeo.jpg" alt="Orpheus">
+      <div class="legend-info">
+        <h3>Orpheus</h3>
+        <p>A legendary musician who charmed all with his music and sought to rescue Eurydice.</p>
+      </div>
+    </div>
+
+    <div class="legend-card">
+      <img src="sun-wukong.jpg" alt="Sun Wukong">
+      <div class="legend-info">
+        <h3>Sun Wukong</h3>
+        <p>The Monkey King from Chinese mythology, known for his strength and mischief.</p>
+      </div>
+    </div>
+
+    <div class="legend-card">
+      <img src="arjuna.jpg" alt="Arjuna">
+      <div class="legend-info">
+        <h3>Arjuna</h3>
+        <p>A great warrior prince from the Indian epic Mahabharata, guided by Krishna.</p>
+      </div>
+    </div>
+
+    <div class="legend-card">
+      <img src="sasquatch.jpg" alt="Sasquatch">
+      <div class="legend-info">
+        <h3>Sasquatch</h3>
+        <p>A legendary forest creature of North America, also called Bigfoot.</p>
+      </div>
+    </div>
+
+    <div class="legend-card">
+      <img src="datu-lapu.jpg" alt="Lapu-Lapu">
+      <div class="legend-info">
+        <h3>Lapu-Lapu</h3>
+        <p>A Filipino warrior-king who defeated Ferdinand Magellan in the Battle of Mactan.</p>
+      </div>
+    </div>
+
+    <div class="legend-card">
+      <img src="thor.jpg" alt="Thor">
+      <div class="legend-info">
+        <h3>Thor</h3>
+        <p>The Norse god of thunder, famed for his mighty hammer Mjölnir.</p>
+      </div>
+    </div>
+
+    <div class="legend-card">
+      <img src="odin.jpg" alt="Odin">
+      <div class="legend-info">
+        <h3>Odin</h3>
+        <p>The chief Norse god, associated with wisdom, war, and poetry.</p>
+      </div>
+    </div>
+
+    <div class="legend-card">
+      <img src="frigg.jpg" alt="Frigg">
+      <div class="legend-info">
+        <h3>Frigg</h3>
+        <p>The Norse goddess of marriage and destiny, wife of Odin.</p>
+      </div>
+    </div>
+
+    <div class="legend-card">
+      <img src="ramayana.png" alt="Rama">
+      <div class="legend-info">
+        <h3>Rama</h3>
+        <p>The prince hero of the Indian Ramayana, revered for his honor and virtue.</p>
+      </div>
+    </div>
+
+    <div class="legend-card">
+      <img src="hanuman.jpg" alt="Hanuman">
+      <div class="legend-info">
+        <h3>Hanuman</h3>
+        <p>The monkey god and loyal devotee of Rama, symbolizing strength and devotion.</p>
+      </div>
+    </div>
+
+    <div class="legend-card">
+      <img src="quetzalcoatl.webp" alt="Quetzalcoatl">
+      <div class="legend-info">
+        <h3>Quetzalcoatl</h3>
+        <p>The feathered serpent god of the Aztecs, symbolizing wind and learning.</p>
+      </div>
+    </div>
+
+    <div class="legend-card">
+      <img src="pele.webp" alt="Pele">
+      <div class="legend-info">
+        <h3>Pele</h3>
+        <p>The Hawaiian goddess of volcanoes and fire, known for her fiery temper.</p>
+      </div>
+    </div>
+
+    <div class="legend-card">
+      <img src="genghis-khan.jpg" alt="Genghis Khan">
+      <div class="legend-info">
+        <h3>Genghis Khan</h3>
+        <p>The legendary Mongol conqueror who built one of the largest empires in history.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="contactSection">
+  <h2>Contact the Oracle</h2>
+  <p>Have questions about myths, creatures, or legends? Send your message through the enchanted scroll below.</p>
+
+  <div class="contact-container">
+    <form class="contact-form">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Your Message" rows="5" required></textarea>
+      <button type="submit">Send Your Message</button>
+    </form>
+
+    <div class="contact-info">
+      <h3>Reach Us</h3>
+      <p><i class="fas fa-envelope"></i> mythiclegends@email.com</p>
+      <p><i class="fas fa-phone-alt"></i> +63 912 345 6789</p>
+      <p><i class="fas fa-map-marker-alt"></i> Enchanted Forest, Realm of Legends</p>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<footer class="footer">
+  <div class="social-icons">
+    <a href="https://www.facebook.com/MythologyandFolklore" target="_blank"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://www.instagram.com/mythology_art/" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://twitter.com/mythologybot" target="_blank"><i class="fab fa-twitter"></i></a>
+    <a href="https://www.youtube.com/@MythsandLegends" target="_blank"><i class="fab fa-youtube"></i></a>
+    <a href="https://www.tiktok.com/@mythicalchannel" target="_blank"><i class="fab fa-tiktok"></i></a>
+    <a href="https://www.pinterest.com/search/pins/?q=mythology%20legends" target="_blank"><i class="fab fa-pinterest-p"></i></a>
+  </div>
+  <P>THIS WEBSITE IS FOR PROJECT PURPOSES ONLY</P>
+</footer>
+
+<script>
+  function showSection(sectionId) {
+    document.getElementById("homeSection").style.display = "none";
+    document.getElementById("aboutSection").style.display = "none";
+    document.getElementById("creaturesSection").style.display = "none";
+    document.getElementById("legendsSection").style.display = "none";
+    document.getElementById("contactSection").style.display = "none";
+
+    document.getElementById(sectionId).style.display = "block";
+  }
+</script>
+
+</body>
+</html>
